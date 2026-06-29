@@ -3,6 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@/styles/main.scss';
 import MainLayout from '@/components/layout/MainLayout';
 import BootstrapClient from '@/components/common/BootstrapClient';
+import AuthProvider from '@/components/common/AuthProvider';
 
 export const metadata: Metadata = {
   title: 'TechFusion',
@@ -18,9 +19,11 @@ export default function RootLayout({
     <html lang="es">
       <body>
         <BootstrapClient />
-        <MainLayout>
-          {children}
-        </MainLayout>
+        <AuthProvider>
+          <MainLayout>
+            {children}
+          </MainLayout>
+        </AuthProvider>
       </body>
     </html>
   );

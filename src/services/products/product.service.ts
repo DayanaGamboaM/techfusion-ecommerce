@@ -24,25 +24,24 @@ export const productService = {
     return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Product));
   },
 
-  async getActive(): Promise<Product[]> {
-    const q = query(
-      collection(db, COLLECTION),
-      where('isActive', '==', true),
-      orderBy('createdAt', 'desc')
-    );
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Product));
-  },
+async getActive(): Promise<Product[]> {
+  const q = query(
+    collection(db, COLLECTION),
+    where('isActive', '==', true)
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Product));
+},
 
-  async getFeatured(): Promise<Product[]> {
-    const q = query(
-      collection(db, COLLECTION),
-      where('featured', '==', true),
-      where('isActive', '==', true)
-    );
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Product));
-  },
+async getFeatured(): Promise<Product[]> {
+  const q = query(
+    collection(db, COLLECTION),
+    where('featured', '==', true),
+    where('isActive', '==', true)
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() } as Product));
+},
 
   async getById(id: string): Promise<Product | null> {
     const snapshot = await getDoc(doc(db, COLLECTION, id));
